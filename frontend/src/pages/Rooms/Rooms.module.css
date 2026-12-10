@@ -1,0 +1,21 @@
+/* // HOTEL_BEACH/frontend/src/pages/Rooms.module.css */
+
+.title {
+    margin: 0 0 24px;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.empty {
+    color: #6b7280;
+}

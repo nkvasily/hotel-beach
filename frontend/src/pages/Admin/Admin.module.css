@@ -1,0 +1,20 @@
+/* // HOTEL_BEACH/frontend/src/pages/Admin/Admin.module.css */
+
+.error {
+    color: #dc2626;
+}
+
+.empty {
+    color: #6b7280;
+}
+
+.item {
+    margin-bottom: 0;
+}
+
+.user {
+    margin: 0 0 8px 4px;
+    font-size: 14px;
+    color: var(--color-muted);
+    font-weight: 600;
+}

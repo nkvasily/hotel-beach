@@ -1,0 +1,62 @@
+/*HOTEL_BEACH/frontend/src/index.css  */
+
+:root {
+  --color-bg: #f3f4f6;
+  /* Светло-серый фон */
+  --color-surface: #ffffff;
+  /* Белые карточки */
+  --color-text: #1f2937;
+  /* Темно-серый текст */
+  --color-primary: #2563eb;
+  /* Синий акцент */
+  --color-primary-hover: #1d4ed8;
+  --color-danger: #dc2626;
+  --color-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Делаем фон на весь экран */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Стили для всех ссылок по умолчанию */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Красивая обертка для страниц */
+/* .container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+ */
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}

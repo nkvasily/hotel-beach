@@ -1,0 +1,68 @@
+/* HOTEL_BEACH/frontend/src/components/Navbar/Navbar.module.css */
+
+.nav {
+    background: var(--color-surface);
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.links a {
+    color: var(--color-muted);
+}
+
+.links a:hover {
+    color: var(--color-primary);
+}
+
+.user {
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.logout {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition: all 0.2s;
+}
+
+.logout:hover {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+    background: #fef2f2;
+}

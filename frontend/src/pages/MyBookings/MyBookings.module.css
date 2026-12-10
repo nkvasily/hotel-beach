@@ -1,0 +1,18 @@
+/* // HOTEL_BEACH/frontend/src/pages/MyBookings.module.css */
+
+.emptyState {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+    border: 1px dashed #d1d5db;
+    color: var(--color-muted);
+}
+
+.error {
+    color: #dc2626;
+}
+
+.empty {
+    color: #6b7280;
+}

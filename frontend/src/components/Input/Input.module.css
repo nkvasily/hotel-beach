@@ -1,0 +1,45 @@
+/* // frontend/src/components/Input/Input.module.css */
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    /* Отступ между подписью и полем */
+    margin-bottom: 16px;
+    /* Отступ между самими полями */
+    width: 100%;
+    /* Растягиваем на всю ширину */
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #f9fafb;
+    /* Легкий серый фон */
+}
+
+/* Эффект при клике на поле */
+.input:focus {
+    border-color: var(--color-primary);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    /* Синее свечение */
+}
+
+.error {
+    color: var(--color-danger);
+    font-size: 13px;
+    margin-top: -2px;
+}
