@@ -14,6 +14,8 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const list = Array.isArray(bookings) ? bookings : [];
+
   useEffect(() => {
     api
       .get('/admin/bookings')
@@ -32,10 +34,10 @@ export default function Admin() {
       <h1 style={{ margin: '0 0 24px', fontSize: '32px', fontWeight: 800 }}>
         Управление бронями
       </h1>
-      {bookings.length === 0 ? (
+      {list.length === 0 ? (
         <p className={styles.empty}>Броней нет.</p>
       ) : (
-        bookings.map((b) => (
+        list.map((b) => (
           <div key={b._id} className={styles.item}>
             <p className={styles.user}>👤 {b.user?.login || '—'}</p>
             <BookingCard booking={b} />
