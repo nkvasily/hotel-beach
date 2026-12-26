@@ -44,7 +44,7 @@ router.post("/register", async (req, res) => {
     });
   } catch (error) {
     console.error("SERVER ERROR:", error);
-    res.status(500).json({ message: "Ошибка сервера", error: error.message });
+    res.status(500).json({ message: "Ошибка сервера" });
   }
 });
 
@@ -78,7 +78,7 @@ router.post("/login", async (req, res) => {
     });
   } catch (error) {
     console.error("SERVER ERROR:", error);
-    res.status(500).json({ message: "Ошибка сервера", error: error.message });
+    res.status(500).json({ message: "Ошибка сервера" });
   }
 });
 

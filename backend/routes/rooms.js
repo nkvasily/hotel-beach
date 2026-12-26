@@ -10,7 +10,8 @@ router.get('/', async (req, res) => {
         const rooms = await Room.find().sort({ number: 1 });
         res.json(rooms);
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка сервера', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка сервера' });
     }
 });
 
@@ -28,7 +29,8 @@ router.get('/:id', async (req, res) => {
         }
         res.json(room);
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка сервера', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка сервера' });
     }
 });
 

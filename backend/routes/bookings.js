@@ -3,12 +3,47 @@
 const express = require('express');
 const { protect } = require('../middleware/checkAuth');
 const Booking = require('../models/Booking');
+const Room = require('../models/Room');
 const router = express.Router();
 
 // POST /api/bookings — создать бронь
 router.post('/', protect, async (req, res) => {
     try {
         const { roomId, checkIn, checkOut } = req.body;
+
+        // --- Валидация дат ---
+        const inDate = new Date(checkIn);
+        const outDate = new Date(checkOut);
+        if (isNaN(inDate) || isNaN(outDate)) {
+            return res.status(400).json({ message: 'Некорректные даты' });
+        }
+        if (outDate <= inDate) {
+            return res.status(400).json({ message: 'Дата выезда должна быть позже заезда' });
+        }
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (inDate < today) {
+            return res.status(400).json({ message: 'Дата заезда не может быть в прошлом' });
+        }
+
+        // --- Проверка существования номера ---
+        const room = await Room.findById(roomId);
+        if (!room) {
+            return res.status(404).json({ message: 'Номер не найден' });
+        }
+
+        // --- Проверка пересечения дат ---
+        const overlapping = await Booking.findOne({
+            room: roomId,
+            status: 'active',
+            checkIn: { $lt: outDate },
+            checkOut: { $gt: inDate },
+        });
+        if (overlapping) {
+            return res.status(409).json({ message: 'Номер уже забронирован на эти даты' });
+        }
+
+        // --- Создание брони ---
         const booking = await Booking.create({
             user: req.user._id,
             room: roomId,
@@ -17,7 +52,8 @@ router.post('/', protect, async (req, res) => {
         });
         res.status(201).json(booking);
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка при бронировании', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка при бронировании' });
     }
 });
 
@@ -27,7 +63,8 @@ router.get('/my', protect, async (req, res) => {
         const bookings = await Booking.find({ user: req.user._id }).populate('room');
         res.json(bookings);
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка сервера', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка сервера' });
     }
 });
 
@@ -46,14 +83,41 @@ router.put('/:id', protect, async (req, res) => {
             return res.status(403).json({ message: 'Нет прав на редактирование' });
         }
 
+        const newIn = checkIn ? new Date(checkIn) : booking.checkIn;
+        const newOut = checkOut ? new Date(checkOut) : booking.checkOut;
+
+        if (isNaN(newIn) || isNaN(newOut)) {
+            return res.status(400).json({ message: 'Некорректные даты' });
+        }
+        if (newOut <= newIn) {
+            return res.status(400).json({ message: 'Дата выезда должна быть позже заезда' });
+        }
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (newIn < today) {
+            return res.status(400).json({ message: 'Дата заезда не может быть в прошлом' });
+        }
+
+        const overlapping = await Booking.findOne({
+            _id: { $ne: booking._id }, // исключаем текущую бронь
+            room: booking.room,
+            status: 'active',
+            checkIn: { $lt: newOut },
+            checkOut: { $gt: newIn },
+        });
+        if (overlapping) {
+            return res.status(409).json({ message: 'Номер уже забронирован на эти даты' });
+        }
+
         // Обновляем даты
-        booking.checkIn = checkIn || booking.checkIn;
-        booking.checkOut = checkOut || booking.checkOut;
+        booking.checkIn = newIn;
+        booking.checkOut = newOut;
         await booking.save();
 
         res.json({ message: 'Бронь обновлена', booking });
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка при обновлении', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка при обновлении' });
     }
 });
 
@@ -68,7 +132,8 @@ router.delete('/:id', protect, async (req, res) => {
         await booking.deleteOne();
         res.json({ message: 'Бронь удалена' });
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка сервера', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка сервера' });
     }
 });
 

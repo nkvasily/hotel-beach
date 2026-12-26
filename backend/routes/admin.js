@@ -17,7 +17,8 @@ router.get('/bookings', protect, adminOnly, async (req, res) => {
             .sort({ createdAt: -1 });
         res.json(bookings);
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка сервера', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка сервера' });
     }
 });
 
@@ -44,7 +45,8 @@ router.get('/rooms', protect, adminOnly, async (req, res) => {
 
         res.json(roomsWithStatus);
     } catch (error) {
-        res.status(500).json({ message: 'Ошибка сервера', error: error.message });
+        console.error("SERVER ERROR:", error);
+        res.status(500).json({ message: 'Ошибка сервера' });
     }
 });
 
