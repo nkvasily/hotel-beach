@@ -48,21 +48,4 @@ router.get('/rooms', protect, adminOnly, async (req, res) => {
     }
 });
 
-
-
-// PUT /api/admin/make-me-admin - временный роут для выдачи прав админа
-router.put('/make-me-admin', protect, async (req, res) => {
-    try {
-        // Находим текущего пользователя по ID из токена и меняем ему роль
-        const user = await User.findByIdAndUpdate(
-            req.user._id,
-            { role: 'admin' },
-            { new: true }
-        );
-        res.json({ message: 'Теперь вы админ!', user });
-    } catch (error) {
-        res.status(500).json({ message: 'Ошибка', error: error.message });
-    }
-});
-
 module.exports = router;
