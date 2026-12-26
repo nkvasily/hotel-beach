@@ -16,6 +16,13 @@ const generateToken = (userId, role) => {
 router.post("/register", async (req, res) => {
   try {
     const { login, password } = req.body;
+    // Защита от NoSQL-инъекции: логин и пароль должны быть строками
+    if (typeof login !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Некорректные данные' });
+    }
+    if (login.trim().length < 3 || password.length < 6) {
+      return res.status(400).json({ message: 'Логин минимум 3 символа, пароль минимум 6' });
+    }
 
     // Проверка, что пользователь уже есть
     const existingUser = await User.findOne({ login });
@@ -36,6 +43,7 @@ router.post("/register", async (req, res) => {
       user: { id: user._id, login: user.login, role: user.role },
     });
   } catch (error) {
+    console.error("SERVER ERROR:", error);
     res.status(500).json({ message: "Ошибка сервера", error: error.message });
   }
 });
@@ -44,6 +52,11 @@ router.post("/register", async (req, res) => {
 router.post("/login", async (req, res) => {
   try {
     const { login, password } = req.body;
+
+    // Защита от NoSQL-инъекции
+    if (typeof login !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Некорректные данные' });
+    }
 
     // Ищем пользователя
     const user = await User.findOne({ login });
@@ -64,11 +77,12 @@ router.post("/login", async (req, res) => {
       user: { id: user._id, login: user.login, role: user.role },
     });
   } catch (error) {
+    console.error("SERVER ERROR:", error);
     res.status(500).json({ message: "Ошибка сервера", error: error.message });
   }
 });
 
-// ВРЕМЕННЫЙ тестовый роут для проверки middleware
+// GET /api/auth/me — данные текущего пользователя (для восстановления сессии)
 router.get("/me", protect, async (req, res) => {
   res.json({ message: "Это приватный роут", user: req.user });
 });
