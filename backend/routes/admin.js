@@ -4,7 +4,7 @@ const express = require('express');
 const Room = require('../models/Room');
 const Booking = require('../models/Booking');
 const { protect, adminOnly } = require('../middleware/checkAuth');
-const User = require('../models/User'); // временно
+const User = require('../models/User');
 const router = express.Router();
 
 

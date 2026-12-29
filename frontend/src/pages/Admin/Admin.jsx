@@ -1,16 +1,16 @@
 // HOTEL_BEACH/frontend/src/pages/Admin/Admin.jsx
 
 import { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux'; // ← Добавили
+import { useSelector, useDispatch } from 'react-redux';
 import api from '../../api/axios';
 import Loader from '../../components/Loader/Loader';
 import BookingCard from '../../components/BookingCard/BookingCard';
-import { setBookings as setBookingsAction } from '../../store/slices/bookingsSlice'; // ← Добавили
+import { setBookings as setBookingsAction } from '../../store/slices/bookingsSlice';
 import styles from './Admin.module.css';
 
 export default function Admin() {
   const dispatch = useDispatch();
-  const bookings = useSelector((s) => s.bookings.bookings); // ← Берем из Redux
+  const bookings = useSelector((s) => s.bookings.bookings);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
